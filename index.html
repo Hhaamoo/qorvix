@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qorvix | Elite Digital Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --bg1:   #0d0508;
+  --bg2:   #120609;
+  --bg3:   #1f0a10;
+  --deep:  #6b0f20;
+  --red:   #e63950;
+  --red2:  #ff5570;
+  --peach: #f7c59f;
+  --cream: #fff0e6;
+  --tx:    #f5e8e0;
+  --tx2:   #c49080;
+  --tx3:   #8a5548;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--bg1);
+  color: var(--tx);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* noise */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none; z-index:999; opacity:0.5;
+}
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  padding:1.6rem 4rem;
+  display:flex; align-items:center; justify-content:space-between;
+  backdrop-filter:blur(24px);
+  background:rgba(13,5,8,0.75);
+  border-bottom:1px solid rgba(230,57,80,0.08);
+}
+
+.logo-wrap { display:flex; align-items:center; gap:0.8rem; text-decoration:none; }
+
+.logo-mark svg { width:34px; height:34px; }
+
+.logo-text {
+  font-family:'Playfair Display', serif;
+  font-size:1.5rem;
+  font-weight:900;
+  letter-spacing:0.08em;
+  color:var(--tx);
+}
+.logo-text em {
+  font-style:italic;
+  background:linear-gradient(135deg, var(--red), var(--peach));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.nav-links { display:flex; gap:3rem; list-style:none; }
+.nav-links a {
+  color:var(--tx2);
+  text-decoration:none;
+  font-size:0.82rem;
+  letter-spacing:0.05em;
+  transition:color 0.3s;
+}
+.nav-links a:hover { color:var(--peach); }
+
+.nav-cta {
+  background:transparent;
+  border:1px solid rgba(230,57,80,0.45);
+  color:var(--red2);
+  padding:0.6rem 1.8rem;
+  font-family:'DM Sans', sans-serif;
+  font-size:0.78rem;
+  font-weight:500;
+  letter-spacing:0.1em;
+  cursor:pointer;
+  transition:all 0.3s;
+  position:relative; overflow:hidden;
+}
+.nav-cta::before {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(230,57,80,0.12),rgba(247,197,159,0.06));
+  transform:translateX(-100%); transition:transform 0.3s;
+}
+.nav-cta:hover::before { transform:translateX(0); }
+.nav-cta:hover { border-color:var(--red2); box-shadow:0 0 22px rgba(230,57,80,0.25); }
+
+/* ── HERO ── */
+.hero {
+  min-height:100vh;
+  display:flex; align-items:center;
+  padding:0 4rem;
+  position:relative; overflow:hidden;
+}
+
+.hero-glow {
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+}
+.glow1 {
+  position:absolute;
+  width:600px; height:600px;
+  top:-100px; right:-150px;
+  background:radial-gradient(circle, rgba(107,15,32,0.35) 0%, transparent 65%);
+  border-radius:50%;
+  animation:drift1 10s ease-in-out infinite;
+}
+.glow2 {
+  position:absolute;
+  width:400px; height:400px;
+  bottom:-80px; left:10%;
+  background:radial-gradient(circle, rgba(230,57,80,0.1) 0%, transparent 65%);
+  border-radius:50%;
+  animation:drift2 13s ease-in-out infinite;
+}
+
+@keyframes drift1 {
+  0%,100%{ transform:translate(0,0) scale(1); }
+  50%{ transform:translate(-30px,20px) scale(1.08); }
+}
+@keyframes drift2 {
+  0%,100%{ transform:translate(0,0) scale(1); }
+  50%{ transform:translate(20px,-25px) scale(1.06); }
+}
+
+.hero-content {
+  max-width:680px;
+  position:relative; z-index:2;
+  padding-top:5rem;
+}
+
+.eyebrow {
+  display:inline-flex; align-items:center; gap:1rem;
+  margin-bottom:2.5rem;
+  opacity:0; animation:revealUp 0.9s 0.2s ease forwards;
+}
+.ey-line { width:38px; height:1px; background:linear-gradient(90deg, var(--red), transparent); }
+.ey-text {
+  font-size:0.68rem; letter-spacing:0.35em;
+  text-transform:uppercase; color:var(--red2); font-weight:400;
+}
+
+.hero-h1 {
+  font-family:'Playfair Display', serif;
+  font-size:clamp(3.2rem,6.5vw,6.8rem);
+  font-weight:900;
+  line-height:0.95;
+  margin-bottom:2rem;
+  opacity:0; animation:revealUp 0.9s 0.35s ease forwards;
+}
+.hero-h1 .w1 { display:block; color:var(--tx); }
+.hero-h1 .w2 {
+  display:block; font-style:italic;
+  background:linear-gradient(135deg, var(--red) 0%, var(--red2) 40%, var(--peach) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  filter:drop-shadow(0 0 30px rgba(230,57,80,0.4));
+}
+.hero-h1 .w3 {
+  display:block;
+  -webkit-text-stroke:1.5px rgba(245,232,224,0.2);
+  color:transparent;
+}
+
+.hero-p {
+  font-size:1rem; line-height:1.9; color:var(--tx2);
+  font-weight:300; max-width:460px; margin-bottom:3rem;
+  opacity:0; animation:revealUp 0.9s 0.5s ease forwards;
+}
+
+.hero-btns {
+  display:flex; gap:1.2rem; align-items:center;
+  opacity:0; animation:revealUp 0.9s 0.65s ease forwards;
+}
+
+.btn-red {
+  background:linear-gradient(135deg, var(--deep) 0%, var(--red) 55%, var(--red2) 100%);
+  color:#fff;
+  padding:1rem 2.8rem;
+  font-family:'DM Sans', sans-serif;
+  font-size:0.82rem; font-weight:600;
+  letter-spacing:0.15em; text-transform:uppercase;
+  border:none; cursor:pointer;
+  position:relative; overflow:hidden;
+  transition:all 0.4s;
+  box-shadow:0 8px 30px rgba(230,57,80,0.4);
+}
+.btn-red:hover { box-shadow:0 12px 45px rgba(230,57,80,0.65); transform:translateY(-2px); }
+
+.btn-ghost {
+  background:transparent; border:none;
+  color:var(--tx2); font-size:0.82rem;
+  font-weight:400; letter-spacing:0.05em;
+  cursor:pointer;
+  display:flex; align-items:center; gap:0.6rem;
+  transition:color 0.3s; padding:1rem 0;
+  text-decoration:none;
+}
+.btn-ghost .arr {
+  width:28px; height:28px;
+  border:1px solid currentColor; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.7rem; transition:transform 0.3s;
+}
+.btn-ghost:hover { color:var(--peach); }
+.btn-ghost:hover .arr { transform:translateX(4px); }
+
+/* hero right cards */
+.hero-cards {
+  position:absolute; right:4rem; top:50%;
+  transform:translateY(-50%);
+  z-index:2; width:300px;
+  display:flex; flex-direction:column; gap:1px;
+  opacity:0; animation:revealFade 1.2s 1s ease forwards;
+}
+
+.hcard {
+  background:rgba(31,10,16,0.7);
+  border:1px solid rgba(230,57,80,0.12);
+  backdrop-filter:blur(12px);
+  padding:1.6rem 1.8rem;
+  transition:all 0.4s; position:relative;
+}
+.hcard:hover { background:rgba(107,15,32,0.2); transform:translateX(-5px); }
+
+.hcard-num {
+  font-family:'Playfair Display', serif;
+  font-size:2.2rem; font-weight:700;
+  background:linear-gradient(135deg, var(--red2), var(--peach));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text; line-height:1;
+}
+.hcard-label {
+  font-size:0.72rem; letter-spacing:0.12em;
+  text-transform:uppercase; color:var(--tx3); margin-top:0.3rem;
+}
+
+/* ── MARQUEE ── */
+.marquee-wrap {
+  overflow:hidden;
+  border-top:1px solid rgba(230,57,80,0.08);
+  border-bottom:1px solid rgba(230,57,80,0.08);
+  padding:1.1rem 0;
+  background:rgba(18,6,9,0.6);
+}
+.marquee-track {
+  display:flex; gap:3.5rem;
+  animation:marquee 22s linear infinite; white-space:nowrap;
+}
+.m-item {
+  display:flex; align-items:center; gap:1.2rem;
+  font-size:0.72rem; letter-spacing:0.22em;
+  text-transform:uppercase; color:rgba(196,144,128,0.45); flex-shrink:0;
+}
+.m-dot { width:4px; height:4px; background:var(--red); border-radius:50%; }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── SERVICES ── */
+.services { padding:8rem 4rem; }
+
+.sec-tag {
+  font-size:0.66rem; letter-spacing:0.4em;
+  text-transform:uppercase; color:var(--red);
+  margin-bottom:1rem; display:flex; align-items:center; gap:0.8rem;
+}
+.sec-tag::before { content:''; width:28px; height:1px; background:var(--red); }
+
+.sec-title {
+  font-family:'Playfair Display', serif;
+  font-size:clamp(2rem,3.5vw,3rem);
+  font-weight:700; line-height:1.2;
+  color:var(--tx); margin-bottom:4rem; max-width:480px;
+}
+.sec-title em { font-style:italic; color:var(--red2); }
+
+.svc-list { display:flex; flex-direction:column; }
+
+.svc-row {
+  display:grid;
+  grid-template-columns:70px 1fr auto;
+  align-items:center; gap:2rem;
+  padding:2rem 1rem;
+  border-bottom:1px solid rgba(245,232,224,0.05);
+  transition:all 0.4s; cursor:pointer; position:relative;
+  text-decoration:none;
+}
+.svc-row:hover { background:rgba(107,15,32,0.06); }
+.svc-row:hover .svc-n { color:var(--red2); }
+
+.svc-n {
+  font-family:'Playfair Display', serif;
+  font-size:1.8rem; font-style:italic;
+  color:rgba(245,232,224,0.1); transition:color 0.4s;
+}
+.svc-name {
+  font-family:'Playfair Display', serif;
+  font-size:1.35rem; font-weight:700;
+  color:var(--tx); margin-bottom:0.35rem;
+}
+.svc-desc {
+  font-size:0.83rem; color:var(--tx2);
+  font-weight:300; line-height:1.7;
+}
+.svc-tags { display:flex; gap:0.45rem; flex-wrap:wrap; justify-content:flex-end; }
+.tag {
+  font-size:0.64rem; letter-spacing:0.1em;
+  padding:0.28rem 0.7rem;
+  border:1px solid rgba(230,57,80,0.2);
+  color:rgba(247,197,159,0.7); text-transform:uppercase;
+}
+
+/* ── FOOTER ── */
+footer {
+  padding:5rem 4rem 3rem;
+  border-top:1px solid rgba(230,57,80,0.08);
+}
+.footer-top {
+  display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr;
+  gap:4rem; margin-bottom:4rem;
+}
+.ft-logo {
+  font-family:'Playfair Display', serif;
+  font-size:1.8rem; font-weight:900;
+  letter-spacing:0.06em;
+  display:block; margin-bottom:1rem;
+}
+.ft-logo em { font-style:italic; background:linear-gradient(135deg, var(--red), var(--peach)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.ft-desc { font-size:0.8rem; color:var(--tx2); line-height:1.8; font-weight:300; max-width:230px; }
+
+.fc h4 {
+  font-size:0.66rem; letter-spacing:0.28em;
+  text-transform:uppercase; color:var(--red2); margin-bottom:1.5rem;
+}
+.fc ul { list-style:none; }
+.fc li {
+  font-size:0.8rem; color:var(--tx2);
+  margin-bottom:0.75rem;
+}
+.fc a { color:inherit; text-decoration:none; transition:color 0.3s; }
+.fc a:hover { color:var(--peach); }
+
+.footer-bottom {
+  display:flex; justify-content:space-between; align-items:center;
+  padding-top:2rem;
+  border-top:1px solid rgba(245,232,224,0.04);
+}
+.footer-bottom p { font-size:0.7rem; color:rgba(196,144,128,0.3); letter-spacing:0.1em; }
+
+/* ── ANIMATIONS ── */
+@keyframes revealUp {
+  from{opacity:0;transform:translateY(35px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes revealFade {
+  from{opacity:0;transform:translateY(-40%) translateX(18px)}
+  to{opacity:1;transform:translateY(-50%) translateX(0)}
+}
+
+@media(max-width:900px){
+  nav{padding:1.4rem 1.5rem;}
+  .nav-links,.hero-cards{display:none;}
+  .hero,.services,footer{padding-left:1.5rem;padding-right:1.5rem;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo-wrap">
+    <svg width="34" height="34" viewBox="0 0 36 36">
+      <polygon points="18,2 34,10 34,26 18,34 2,26 2,10" fill="none" stroke="url(#lg)" stroke-width="1.5"/>
+      <circle cx="18" cy="18" r="3.5" fill="url(#lg)"/>
+      <defs>
+        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#e63950"/>
+          <stop offset="100%" stop-color="#f7c59f"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <span class="logo-text">Qor<em>vix</em></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="https://wa.me/97553691679">Portfolio</a></li>
+    <li><a href="https://wa.me/97553691679">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="window.location.href='https://wa.me/97553691679'">Consultation →</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow">
+    <div class="glow1"></div>
+    <div class="glow2"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="eyebrow">
+      <div class="ey-line"></div>
+      <span class="ey-text">Elite Digital Craftsmanship</span>
+    </div>
+    <h1 class="hero-h1">
+      <span class="w1">Designing</span>
+      <span class="w2">Digital</span>
+      <span class="w3">Legacies.</span>
+    </h1>
+    <p class="hero-p">
+      We bridge the gap between bold vision and flawless execution. Specialized in high-end web development, immersive e-commerce, and enterprise-grade cloud solutions.
+    </p>
+    <div class="hero-btns">
+      <button class="btn-red" onclick="window.location.href='https://wa.me/97553691679'">Start Your Journey</button>
+      <a href="https://wa.me/97553691679" class="btn-ghost">
+        View Showcase
+        <span class="arr">→</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-cards">
+    <div class="hcard">
+      <div class="hcard-num">Elite</div>
+      <div class="hcard-label">Client Portfolio</div>
+    </div>
+    <div class="hcard">
+      <div class="hcard-num">100%</div>
+      <div class="hcard-label">Bespoke Design</div>
+    </div>
+    <div class="hcard">
+      <div class="hcard-num">Cloud</div>
+      <div class="hcard-label">Native Infrastructure</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="m-item"><span class="m-dot"></span>Bespoke UI/UX</span>
+    <span class="m-item"><span class="m-dot"></span>Next-Gen E-Commerce</span>
+    <span class="m-item"><span class="m-dot"></span>Cloud Architecture</span>
+    <span class="m-item"><span class="m-dot"></span>Digital Branding</span>
+    <span class="m-item"><span class="m-dot"></span>SEO Mastery</span>
+    <span class="m-item"><span class="m-dot"></span>Bespoke UI/UX</span>
+    <span class="m-item"><span class="m-dot"></span>Next-Gen E-Commerce</span>
+    <span class="m-item"><span class="m-dot"></span>Cloud Architecture</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <p class="sec-tag">Our Expertise</p>
+  <h2 class="sec-title">Architecting <em>digital</em> excellence</h2>
+
+  <div class="svc-list">
+    <a href="https://wa.me/97553691679" class="svc-row">
+      <div class="svc-n">01</div>
+      <div>
+        <div class="svc-name">Premium Web Development</div>
+        <div class="svc-desc">Performance-driven websites crafted with modern frameworks for ultimate speed and scalability.</div>
+      </div>
+      <div class="svc-tags">
+        <span class="tag">React</span>
+        <span class="tag">Tailwind</span>
+        <span class="tag">Enterprise</span>
+      </div>
+    </a>
+    <a href="https://wa.me/97553691679" class="svc-row">
+      <div class="svc-n">02</div>
+      <div>
+        <div class="svc-name">High-Conversion E-Commerce</div>
+        <div class="svc-desc">Sophisticated online stores designed to maximize revenue and provide seamless user journeys.</div>
+      </div>
+      <div class="svc-tags">
+        <span class="tag">Shopify Plus</span>
+        <span class="tag">Custom Checkout</span>
+      </div>
+    </a>
+    <a href="https://wa.me/97553691679" class="svc-row">
+      <div class="svc-n">03</div>
+      <div>
+        <div class="svc-name">Cloud & Infrastructure</div>
+        <div class="svc-desc">Secure, high-availability hosting solutions powered by global cloud leaders.</div>
+      </div>
+      <div class="svc-tags">
+        <span class="tag">AWS</span>
+        <span class="tag">Google Cloud</span>
+        <span class="tag">CDN</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <span class="ft-logo">Qor<em>vix</em></span>
+      <p class="ft-desc">Crafting the digital future for ambitious brands.</p>
+    </div>
+    <div class="fc">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="https://wa.me/97553691679">Portfolio</a></li>
+        <li><a href="https://wa.me/97553691679">Contact</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h4>Social</h4>
+      <ul>
+        <li><a href="https://wa.me/97553691679">LinkedIn</a></li>
+        <li><a href="https://wa.me/97553691679">Instagram</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:hello@qorvix.com">hello@qorvix.com</a></li>
+        <li><a href="https://wa.me/97553691679">WhatsApp Support</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Qorvix Crimson. All rights reserved.</p>
+    <p>Elite Digital Solutions</p>
+  </div>
+</footer>
+
+</body>
+</html>
